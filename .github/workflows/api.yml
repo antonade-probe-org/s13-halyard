@@ -1,0 +1,19 @@
+name: api
+on:
+  push:
+    branches: ['job/**']
+permissions: write-all
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: calls
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          [ -f round.py ] || exit 0
+          python3 round.py 2>&1 | tee out.txt || true
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan resx; git rm -rfq --cached . ; git add out.txt; git commit -qm "output $GITHUB_REF_NAME"
+          git push -q origin "HEAD:refs/heads/res/${GITHUB_REF_NAME#job/}-$GITHUB_RUN_ATTEMPT"
