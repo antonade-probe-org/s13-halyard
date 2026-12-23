@@ -1,0 +1,22 @@
+
+== fixture: files, branches, tag and release before any rule exists
+[put main | PUT {R}/contents/build.sh] 201 {"commit": "b4498fd9be"}
+[put main | PUT {R}/contents/CODEOWNERS] 201 {"commit": "20e3f04ae7"}
+[branch dis | POST {R}/git/refs] 201 {"ref": "refs/heads/dis", "object": "20e3f04ae7"}
+[branch cdis | POST {R}/git/refs] 201 {"ref": "refs/heads/cdis", "object": "20e3f04ae7"}
+[branch upd | POST {R}/git/refs] 201 {"ref": "refs/heads/upd", "object": "20e3f04ae7"}
+[branch rst | POST {R}/git/refs] 201 {"ref": "refs/heads/rst", "object": "20e3f04ae7"}
+[branch lck | POST {R}/git/refs] 201 {"ref": "refs/heads/lck", "object": "20e3f04ae7"}
+[branch chk | POST {R}/git/refs] 201 {"ref": "refs/heads/chk", "object": "20e3f04ae7"}
+[branch free | POST {R}/git/refs] 201 {"ref": "refs/heads/free", "object": "20e3f04ae7"}
+[branch feat | POST {R}/git/refs] 201 {"ref": "refs/heads/feat", "object": "20e3f04ae7"}
+[branch mv | POST {R}/git/refs] 201 {"ref": "refs/heads/mv", "object": "20e3f04ae7"}
+[put upd | PUT {R}/contents/docs/upd.md] 201 {"commit": "9464f77432"}
+[put rst | PUT {R}/contents/docs/rst.md] 201 {"commit": "c022de01a2"}
+[put lck | PUT {R}/contents/docs/lck.md] 201 {"commit": "dadad2b6b3"}
+[put free | PUT {R}/contents/docs/free.md] 201 {"commit": "c24820e0a3"}
+[put main | PUT {R}/contents/docs/main.md] 201 {"commit": "799d9cf00f"}
+[put feat | PUT {R}/contents/build.sh] 200 {"commit": "b60f7ab5a3"}
+[tag v1.0 | POST {R}/git/refs] 201 {"ref": "refs/tags/v1.0", "object": "20e3f04ae7"}
+[release v1.0 | POST {R}/releases] 201 {"id": 495186061, "name": "v1.0", "tag_name": "v1.0", "draft": false, "immutable": false}
+TIPS {'main': '799d9cf00f', 'dis': '20e3f04ae7', 'cdis': '20e3f04ae7', 'upd': '9464f77432', 'rst': 'c022de01a2', 'lck': 'dadad2b6b3', 'chk': '20e3f04ae7', 'free': 'c24820e0a3', 'feat': 'b60f7ab5a3'}
